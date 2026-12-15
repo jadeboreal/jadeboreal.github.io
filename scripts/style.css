@@ -3166,10 +3166,7 @@ body.device-modal-open {
 
 .setting-item > .tool-action,
 html:not(.theme-material) .setting-item > .tool-action,
-html.theme-material .setting-item > .tool-action,
-.download-source-actions .tool-action,
-html:not(.theme-material) .download-source-actions .tool-action,
-html.theme-material .download-source-actions .tool-action {
+html.theme-material .setting-item > .tool-action {
   flex: 0 0 auto;
   width: auto;
   max-width: 100%;
@@ -3180,17 +3177,6 @@ html.theme-material .download-source-actions .tool-action {
   font-size: 0.78rem;
   line-height: 1.2;
   white-space: nowrap;
-}
-
-.download-source-dialog p {
-  margin: 0 0 18px;
-}
-
-.download-source-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
 }
 
 .tool-name .os-icons {

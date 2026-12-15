@@ -1963,65 +1963,6 @@ function openBlurSettingsEditor() {
   overlay.querySelector('[data-blur-key="blurEnabled"]').focus();
 }
 
-function initializeDownloadSourcePicker() {
-  const overlay = document.getElementById('toolkit-download-dialog');
-  if (!overlay) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initializeDownloadSourcePicker, { once: true });
-    }
-    return;
-  }
-  if (overlay.dataset.initialized === 'true') return;
-  overlay.dataset.initialized = 'true';
-
-  const trigger = document.querySelector('[data-open-download-sources]');
-  const closeButton = overlay.querySelector('[data-close-download-sources]');
-  const firstSource = overlay.querySelector('.download-source-actions a');
-  let closeTimeout;
-
-  const closePicker = () => {
-    if (overlay.hidden) return;
-    document.removeEventListener('keydown', handleKeydown);
-    trigger?.setAttribute('aria-expanded', 'false');
-    if (document.documentElement.classList.contains('reduced-motion')
-      || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      overlay.classList.remove('show');
-      overlay.hidden = true;
-      trigger?.focus();
-      return;
-    }
-
-    overlay.classList.remove('show');
-    window.clearTimeout(closeTimeout);
-    closeTimeout = window.setTimeout(() => {
-      overlay.hidden = true;
-      trigger?.focus();
-    }, 200);
-  };
-  const handleKeydown = event => {
-    if (event.key === 'Escape') closePicker();
-  };
-
-  trigger?.addEventListener('click', () => {
-    window.clearTimeout(closeTimeout);
-    overlay.hidden = false;
-    trigger.setAttribute('aria-expanded', 'true');
-    document.addEventListener('keydown', handleKeydown);
-    void overlay.offsetWidth;
-    requestAnimationFrame(() => {
-      overlay.classList.add('show');
-      firstSource?.focus();
-    });
-  });
-  closeButton?.addEventListener('click', closePicker);
-  overlay.addEventListener('click', event => {
-    if (event.target === overlay) closePicker();
-  });
-  overlay.querySelectorAll('.download-source-actions a').forEach(link => {
-    link.addEventListener('click', closePicker);
-  });
-}
-
 function initializeBlurSettingsEditor() {
   document.getElementById('open-blur-settings-editor')?.addEventListener('click', openBlurSettingsEditor);
 }
@@ -2613,7 +2554,6 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initializeCheckboxes);
   document.addEventListener('DOMContentLoaded', initializeHomeWidgetEditor);
   document.addEventListener('DOMContentLoaded', initializeBlurSettingsEditor);
-  document.addEventListener('DOMContentLoaded', initializeDownloadSourcePicker);
   document.addEventListener('DOMContentLoaded', initializeResetSettingsEditor);
   document.addEventListener('DOMContentLoaded', initializeColorPickers);
   document.addEventListener('DOMContentLoaded', initializeRangeInputs);
@@ -2626,7 +2566,6 @@ if (document.readyState === 'loading') {
   initializeCheckboxes();
   initializeHomeWidgetEditor();
   initializeBlurSettingsEditor();
-  initializeDownloadSourcePicker();
   initializeResetSettingsEditor();
   initializeColorPickers();
   initializeRangeInputs();
