@@ -17,6 +17,7 @@
   <script src="./scripts/language-popup.js" defer></script>
   <script src="./scripts/status-badges.js" defer></script>
   <script src="./scripts/social-widgets.js" defer></script>
+  <script src="./scripts/gd-dropdown.js" defer></script>
   <script src="/scripts/welcome.js" defer></script>
 </head>
 
@@ -58,7 +59,27 @@
           <li>i'm brazillian</li>
           <li>i like technology</li>
           <li>i like gaming</li>
-          <li>i'm 13 years old</li>
+          <li class="gd-disclosure">
+            <button class="gd-toggle" type="button" aria-expanded="false" aria-controls="gd-details">
+              <span>i play gd</span>
+              <span class="gd-toggle-icon" aria-hidden="true">⌄</span>
+            </button>
+            <div class="gd-disclosure-panel" id="gd-details" aria-hidden="true">
+              <div class="gd-disclosure-inner">
+                <div class="gd-stat-line"><span>username</span><strong>aurorabboreal</strong></div>
+                <div class="gd-stat-line"><span>demons completed</span><strong>39 demons</strong></div>
+                <h3>top 5 hardest</h3>
+                <ol class="gd-level-list">
+                  <li><span><strong>Acropolis</strong><small>4,411 attempts · 3 days to complete</small></span></li>
+                  <li><span><strong>Poltergeist</strong><small>2,872 attempts</small></span></li>
+                  <li><span><strong>Deadlocked</strong><small>415%</small></span></li>
+                  <li><span><strong>Nine Circles</strong><small>2,016 attempts · 2 days</small></span></li>
+                  <li><span><strong>Future Funk</strong><small>1,456 attempts · 2 days</small></span></li>
+                </ol>
+              </div>
+            </div>
+          </li>
+          <li>i'm 14 years old <small class="age-birthday">december 26th</small></li>
           <li>trans</li>
           <li>i'm a bfdi fan</li>
         </ul>

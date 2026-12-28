@@ -1349,6 +1349,134 @@ button {
   text-align: center;
 }
 
+.gd-disclosure {
+  width: 100%;
+}
+
+.gd-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.gd-toggle:hover,
+.gd-toggle:focus-visible {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gd-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.gd-toggle-icon {
+  display: inline-block;
+  font-size: 0.9em;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gd-toggle[aria-expanded="true"] .gd-toggle-icon {
+  transform: rotate(180deg);
+}
+
+.gd-disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gd-disclosure-panel[aria-hidden="false"] {
+  grid-template-rows: 1fr;
+}
+
+.gd-disclosure-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 240ms ease, transform 300ms ease;
+}
+
+.gd-disclosure-panel[aria-hidden="false"] .gd-disclosure-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gd-disclosure-inner h3 {
+  margin: 14px 0 8px;
+  font-size: 1rem;
+}
+
+.gd-stat-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 340px);
+  margin: 12px auto 0;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.gd-stat-line strong {
+  text-align: right;
+}
+
+.gd-level-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(100%, 380px);
+  margin: 0 auto;
+  padding: 0;
+  counter-reset: gd-level;
+  list-style: none;
+  text-align: center;
+}
+
+.gd-level-list li {
+  counter-increment: gd-level;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.gd-level-list li::before {
+  display: block;
+  margin-bottom: 2px;
+  content: counter(gd-level) ".";
+  font-size: 0.85em;
+  opacity: 0.72;
+}
+
+.gd-level-list li > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gd-level-list small {
+  opacity: 0.75;
+}
+
+.age-birthday {
+  margin-left: 0.25em;
+  font-size: 0.65em;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
 .home-social-links {
   display: flex;
   flex-direction: row;
