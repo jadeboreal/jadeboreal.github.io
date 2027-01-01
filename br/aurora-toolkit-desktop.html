@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurora Toolkit Desktop</title>
+  <link href="/scripts/style.css" rel="stylesheet" type="text/css" media="all">
+  <link rel="icon" href="/images/favicon.png">
+  <script src="/scripts/settings.js"></script>
+  <script src="/scripts/language-popup.js" defer></script>
+</head>
+
+<body>
+  <div class="topnav">
+    <a href="/" data-full-label="🏠" data-minimized-label="🏠">🏠</a>
+    <a href="/devices.html" data-full-label="dispositivos" data-minimized-label="📱">dispositivos</a>
+    <a class="active" href="/tools.html" data-full-label="ferramentas" data-minimized-label="🛠️">ferramentas</a>
+    <a href="/settings.html" data-full-label="config." data-minimized-label="⚙️">config.</a>
+    <a class="minimize-btn" id="minimizeBtn" title="minimize">−</a>
+  </div>
+
+  <div class="center-wrap">
+    <main class="main settings-main">
+      <div class="settings" style="text-align:left;line-height:1.55;width:min(840px,82vw);grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))">
+        <header style="grid-column:1/-1;padding:24px;border-radius:18px;background:linear-gradient(105deg,#071a32ec,#0b243b99),url('/images/aurora-wallpaper.jpg') center/cover;color:white">
+          <img src="/images/aurora-desktop.png" alt="" width="56" height="56">
+          <h1 style="font-size:clamp(24px,5vw,36px);margin:10px 0;color:white">Aurora Toolkit Desktop</h1>
+          <p>Gerencie seu Android pelo Windows ou Linux. Transfira arquivos, instale APKs, capture a tela e consulte os registros do dispositivo.</p>
+        </header>
+        <section class="settings-section" style="align-self:stretch">
+          <h3>Windows · v1.0</h3>
+          <p>Extraia o ZIP inteiro e abra AuroraToolkitInstaller.exe ao lado da pasta resources. Escolha Full, Lite, Classic ou Customized. Para usar sem instalar, extraia o ZIP portátil.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="custom-file-button" href="https://github.com/jadeboreal/auroras-toolkit-desktop/releases/download/v1.0/aurora-toolkit-desktop-v1.0-windows-x86_64-setup.zip">Windows x64 · Setup</a>
+            <a class="custom-file-button" href="https://github.com/jadeboreal/auroras-toolkit-desktop/releases/download/v1.0/aurora-toolkit-desktop-v1.0-windows-x86_64-portable.zip">Windows x64 · Portable</a>
+          </div>
+        </section>
+        <section class="settings-section" style="align-self:stretch">
+          <h3>Linux · v1.0</h3>
+          <p>Extraia o ZIP e execute ./aurora-toolkit-desktop ou ./setup-linux.sh para instalar.</p>
+          <a class="custom-file-button" href="https://github.com/jadeboreal/auroras-toolkit-desktop/releases/download/v1.0/aurora-toolkit-desktop-v1.0-linux-x86_64.zip">Linux x64 · ZIP</a>
+        </section>
+        <footer style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;padding:16px 0">
+          <a href="https://github.com/jadeboreal/auroras-toolkit-desktop/releases">Outras arquiteturas e versões</a>
+          <a href="https://github.com/jadeboreal/auroras-toolkit-desktop">Código-fonte</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
